@@ -25,7 +25,7 @@ SQL is in `database.sql`.
 One-to-many: one category can contain many tasks, and each task belongs to one category through `tasks.category_id -> categories.id` (`ON DELETE SET NULL`).
 
 ## Example REST requests
-Base: `https://wawtqzvsdpmxtjzcjijt.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <publishable key>`)
+Base: `https://wawtqzvsdpmxtjzcjijt.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer sb_publishable_as9L5X0CYSf2kq349AvRNg_Yf53j4DM`)
 
 | Method | Endpoint |
 |---|---|
