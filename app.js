@@ -1,4 +1,5 @@
 let config = null;
+let CONFIG;
 
 // Initialize App
 document.addEventListener("DOMContentLoaded", async () => {
@@ -26,6 +27,26 @@ function getHeaders(extraHeaders = {}) {
     };
 }
 
+async function loadConfig() {
+    const res = await fetch('config.json');
+    CONFIG = await res.json();
+}
+
+async function api(path, options = {}) {
+    const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+            apikey: CONFIG.supabaseKey,
+            Authorization: `Bearer ${CONFIG.supabaseKey}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation',
+            ...(options.headers || {})
+        }
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res.status === 204 ? null : res.json();
+}
+
 // Show Status / Error Message
 function showStatus(msg, isError = false) {
     const statusElem = document.getElementById("status-message");
@@ -35,6 +56,14 @@ function showStatus(msg, isError = false) {
     setTimeout(() => {
         statusElem.style.display = "none";
     }, 4000);
+}
+
+function buildTaskQuery(categoryId, status) {
+    let q = 'tasks?select=*,categories(name)&order=id.asc';
+    if (categoryId) q += `&category_id=eq.${categoryId}`;
+    if (status === 'completed') q += '&completed=eq.true';
+    if (status === 'incomplete') q += '&completed=eq.false';
+    return q;
 }
 
 // 1. Fetch All Tasks (GET)
