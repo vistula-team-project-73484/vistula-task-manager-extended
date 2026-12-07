@@ -1,9 +1,9 @@
 # Vistula Task Manager Extended
 
 - **Student ID:** 73484
-- **Live application:** https://USERNAME.github.io/vistula-task-manager-extended/
-- **Statistics page:** https://USERNAME.github.io/vistula-task-manager-extended/statistics.html
-- **info.json:** https://USERNAME.github.io/vistula-task-manager-extended/info.json
+- **Live application:** https://vistula-team-project-73484.github.io/vistula-task-manager-extended/
+- **Statistics page:** https://vistula-team-project-73484.github.io/vistula-task-manager-extended/statistics.html
+- **info.json:** https://vistula-team-project-73484.github.io/vistula-task-manager-extended/info.json
 
 ## Course
 Team Project – IT, Advanced Assignment – Task Manager & Team Collaboration
@@ -25,7 +25,7 @@ SQL is in `database.sql`.
 One-to-many: one category can contain many tasks, and each task belongs to one category through `tasks.category_id -> categories.id` (`ON DELETE SET NULL`).
 
 ## Example REST requests
-Base: `https://YOUR-PROJECT.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <publishable key>`)
+Base: `https://wawtqzvsdpmxtjzcjijt.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <publishable key>`)
 
 | Method | Endpoint |
 |---|---|
