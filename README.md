@@ -1,12 +1,41 @@
-# Vistula Task Manager
+# Vistula Task Manager Extended
 
 - **Student ID:** 73484
-- **GitHub Repository:** https://github.com/vistula-team-project-73484/vistula-task-manager
-- **Live Application:** https://vistula-team-project-73484.github.io/vistula-task-manager/
+- **Live application:** https://USERNAME.github.io/vistula-task-manager-extended/
+- **Statistics page:** https://USERNAME.github.io/vistula-task-manager-extended/statistics.html
+- **info.json:** https://USERNAME.github.io/vistula-task-manager-extended/info.json
 
-## Course Information
-- **Course:** Team Project – IT
-- **Assignment:** Practical Assignment 1 – Task Manager & Team Collaboration
+## Course
+Team Project – IT, Advanced Assignment – Task Manager & Team Collaboration
 
-## Description
-A lightweight online Task Manager application built with plain HTML, CSS, JavaScript, and connected directly to a Supabase database via PostgreSQL REST APIs. Hosted on GitHub Pages.
+## Database structure
+SQL is in `database.sql`.
+
+| Table | Column | Type | Notes |
+|---|---|---|---|
+| categories | id | BIGINT | Primary key, generated |
+| categories | name | TEXT | Required |
+| tasks | id | BIGINT | Primary key, generated |
+| tasks | title | TEXT | Required |
+| tasks | description | TEXT | Optional |
+| tasks | completed | BOOLEAN | Default false |
+| tasks | category_id | BIGINT | Foreign key -> categories.id |
+
+## Relationship
+One-to-many: one category can contain many tasks, and each task belongs to one category through `tasks.category_id -> categories.id` (`ON DELETE SET NULL`).
+
+## Example REST requests
+Base: `https://YOUR-PROJECT.supabase.co/rest/v1` (headers `apikey` and `Authorization: Bearer <publishable key>`)
+
+| Method | Endpoint |
+|---|---|
+| GET | `/categories?select=*` |
+| POST | `/categories` body `{"name":"University"}` |
+| GET | `/tasks?select=*,categories(name)` |
+| GET | `/tasks?category_id=eq.1` |
+| GET | `/tasks?completed=eq.false` |
+| PATCH | `/tasks?id=eq.1` body `{"category_id":2}` |
+
+## Pull Requests
+- Statistics page in this repo (partner): PASTE_PR_LINK
+- Equivalent statistics page in partner's repo (me): PASTE_PR_LINK

@@ -1,112 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 650px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            background-color: #f8f9fa;
-            color: #333;
-        }
-        h1 { margin-bottom: 0.2rem; }
-        .header-info { margin-bottom: 1.5rem; color: #555; }
-        form {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            margin-bottom: 1.5rem;
-        }
-        .form-group { margin-bottom: 1rem; }
-        label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 0.5rem;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            padding: 0.5rem 1rem;
-            background-color: #0066cc;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        button:hover { background-color: #0052a3; }
-        .cancel-btn { background-color: #6c757d; margin-left: 0.5rem; }
-        .cancel-btn:hover { background-color: #5a6268; }
-        #status-message {
-            padding: 0.5rem;
-            margin-bottom: 1rem;
-            border-radius: 4px;
-            display: none;
-        }
-        .status-error { background-color: #f8d7da; color: #721c24; }
-        .status-success { background-color: #d4edda; color: #155724; }
-        .task-item {
-            background: white;
-            padding: 1rem;
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            margin-bottom: 0.75rem;
-        }
-        .task-header { display: flex; justify-content: space-between; align-items: center; }
-        .task-title { font-weight: bold; font-size: 1.1rem; }
-        .task-description { margin: 0.5rem 0; color: #666; }
-        .task-status {
-            display: inline-block;
-            padding: 0.2rem 0.5rem;
-            font-size: 0.85rem;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-        .status-completed { background: #d4edda; color: #155724; }
-        .status-pending { background: #fff3cd; color: #856404; }
-        .task-actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
-        .task-actions button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
-        .delete-task { background-color: #dc3545; }
-        .delete-task:hover { background-color: #bd2130; }
-        .toggle-task { background-color: #28a745; }
-        .toggle-task:hover { background-color: #218838; }
-        .footer-nav { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager Extended</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:700px;margin:2rem auto;padding:0 1rem;background:#f8f9fa;color:#333}
+h1{margin-bottom:.2rem}.header-info{margin-bottom:1.5rem;color:#555}
+form,.filters{background:#fff;padding:1.2rem;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.05);margin-bottom:1.2rem}
+.form-group{margin-bottom:1rem}label{display:block;font-weight:600;margin-bottom:.3rem}
+input[type=text],textarea,select{width:100%;padding:.5rem;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}
+button{padding:.5rem 1rem;background:#0066cc;color:#fff;border:none;border-radius:4px;cursor:pointer}
+button:hover{background:#0052a3}.cancel-btn{background:#6c757d;margin-left:.5rem}
+.row{display:flex;gap:.5rem}.row input{flex:1}.filters{display:flex;gap:1rem}.filters div{flex:1}
+#status-message{padding:.5rem;margin-bottom:1rem;border-radius:4px;display:none}
+.status-error{background:#f8d7da;color:#721c24}.status-success{background:#d4edda;color:#155724}
+.task-item{background:#fff;padding:1rem;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:.75rem}
+.task-header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.task-title{font-weight:bold;font-size:1.1rem}.task-description{margin:.5rem 0;color:#666}
+.badge{display:inline-block;padding:.2rem .5rem;font-size:.85rem;border-radius:4px;font-weight:600}
+.cat{background:#e7f1ff;color:#084298;margin-right:.4rem}
+.done{background:#d4edda;color:#155724}.todo{background:#fff3cd;color:#856404}
+.task-actions{margin-top:.75rem;display:flex;gap:.5rem}.task-actions button{font-size:.85rem;padding:.3rem .6rem}
+.delete-task{background:#dc3545}.delete-task:hover{background:#bd2130}
+.toggle-task{background:#28a745}.toggle-task:hover{background:#218838}
+.footer-nav{margin-top:2rem;border-top:1px solid #ddd;padding-top:1rem}
+</style>
 </head>
 <body>
-
-<h1>Task Manager</h1>
-<div class="header-info">
-    Student ID: <span id="student-id">73484</span>
-</div>
-
+<h1>Task Manager Extended</h1>
+<div class="header-info">Student ID: <span id="student-id">73484</span></div>
 <div id="status-message"></div>
 
-<form id="task-form">
-    <input type="hidden" id="editing-id" value="">
-    <div class="form-group">
-        <label for="task-title">Title *</label>
-        <input type="text" id="task-title" required placeholder="Enter task title">
-    </div>
-    <div class="form-group">
-        <label for="task-description">Description</label>
-        <textarea id="task-description" rows="3" placeholder="Enter task description"></textarea>
-    </div>
-    <button type="submit" id="task-submit">Add Task</button>
-    <button type="button" id="task-cancel" class="cancel-btn" style="display: none;">Cancel Edit</button>
+<form id="category-form">
+  <label for="category-name">New category</label>
+  <div class="row"><input type="text" id="category-name" required placeholder="e.g. University"><button type="submit">Add category</button></div>
 </form>
+
+<form id="task-form">
+  <input type="hidden" id="editing-id" value="">
+  <div class="form-group"><label for="task-title">Title *</label>
+    <input type="text" id="task-title" required placeholder="Enter task title"></div>
+  <div class="form-group"><label for="task-description">Description</label>
+    <textarea id="task-description" rows="3" placeholder="Enter task description"></textarea></div>
+  <div class="form-group"><label for="task-category">Category</label>
+    <select id="task-category"></select></div>
+  <button type="submit" id="task-submit">Add Task</button>
+  <button type="button" id="task-cancel" class="cancel-btn" style="display:none">Cancel Edit</button>
+</form>
+
+<div class="filters">
+  <div><label for="filter-category">Filter by category</label><select id="filter-category"></select></div>
+  <div><label for="filter-status">Filter by status</label>
+    <select id="filter-status"><option value="">All</option><option value="incomplete">Incomplete</option><option value="completed">Completed</option></select></div>
+</div>
 
 <div id="task-list"></div>
 
-<div class="footer-nav">
-    <a id="contribution-link" href="contribution.html">View Team Contribution</a>
-</div>
-
+<div class="footer-nav"><a href="statistics.html">View Statistics</a></div>
 <script src="app.js"></script>
 </body>
 </html>
