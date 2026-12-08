@@ -2,7 +2,7 @@ let config = null, tasks = [], categories = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const tasks = await api('tasks?select=*,categories(name)');
+tasks = await api('tasks?select=*,categories(name)');
 const total = tasks.length;
 const done = tasks.filter(t => t.completed).length;
 const pct = total ? ((done / total) * 100).toFixed(1) : 0;
