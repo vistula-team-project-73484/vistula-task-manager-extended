@@ -163,7 +163,7 @@
         if (!configResponse.ok) throw new Error("Could not load config.json.");
 
         const config = await configResponse.json();
-        const baseUrl = config.supabaseUrl?.replace(/\\/$/, "");
+        const baseUrl = config.supabaseUrl?.replace(/\/$/, "");
         const key = config.supabasePublishableKey;
         const tasksTable = config.tasksTable || config.tableName || "tasks";
         const categoriesTable = config.categoriesTable || "categories";
