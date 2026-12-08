@@ -2,16 +2,6 @@ let config = null, tasks = [], categories = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-tasks = await api('tasks?select=*,categories(name)');
-const total = tasks.length;
-const done = tasks.filter(t => t.completed).length;
-const pct = total ? ((done / total) * 100).toFixed(1) : 0;
-const perCategory = {};
-tasks.forEach(t => {
-  const n = t.categories?.name ?? 'No category';
-  perCategory[n] = (perCategory[n] || 0) + 1;
-});
-
 document.addEventListener("DOMContentLoaded", async () => {
   $("task-form").addEventListener("submit", saveTask);
   $("task-cancel").addEventListener("click", resetForm);
