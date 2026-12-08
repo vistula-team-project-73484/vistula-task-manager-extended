@@ -18,17 +18,6 @@ const categoryFilter = document.querySelector("#filter-category");
 const statusFilter = document.querySelector("#filter-status");
 const clearFiltersButton = document.querySelector("#clear-filters");
 
-const tasks = await api('tasks?select=*,categories(name)');
-const total = tasks.length;
-const done = tasks.filter(t => t.completed).length;
-const pct = total ? ((done / total) * 100).toFixed(1) : 0;
-const perCategory = {};
-tasks.forEach(t => {
-  const n = t.categories?.name ?? 'No category';
-  perCategory[n] = (perCategory[n] || 0) + 1;
-});
-
-
 function showStatus(message) {
   statusMessage.textContent = message;
 }
